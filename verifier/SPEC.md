@@ -78,6 +78,11 @@ form and hash it:
 chapters' plain text in order, joined by a blank line, before step 1. An `export` certificate
 hashes the file's bytes as they are, with no canonical form.
 
+A file Typalog certified on export carries its own verify link, written in before it was hashed,
+so the link is part of what is certified: in an EPUB, a `dc:relation` in the package metadata; in
+a Word file, the custom property "Typalog certificate"; in a PDF, `/TypalogCertificate` (and the
+`/Subject` when it had none) in the document information, added as an incremental update.
+
 ## 4. The session chain
 
 Each writing session is uploaded as a summary of counts and times (never text and never which
