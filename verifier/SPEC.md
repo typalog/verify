@@ -53,6 +53,7 @@ Payload fields (schema 1):
 | `issued_at` | When it was issued, ISO 8601, UTC. |
 | `contributor_count`, `writers` | Stated when present: how many people wrote the recorded sessions, and who. |
 | `presence_count` | Stated when present: how many sessions the author confirmed at the time with their passkey. |
+| `signed_count` | Stated when present: how many sessions were signed on the writer's device by their own key. A browser that cannot hold a key records sessions unsigned. |
 
 **Signatures.** `author_signature` is Ed25519 over the canonical payload bytes, by the key whose
 id is `author_key_id`. `server_signature` is Ed25519 over the canonical payload bytes followed by
