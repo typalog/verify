@@ -25,6 +25,14 @@
       ],
       "merkle_root": "d28fd3b751b92495317a55bb66de988598d256003c7f47ae27b90639d23259ae",
       "receipts": {
+        "ots": {
+          "at": "2026-12-02T00:10:05Z",
+          "calendars": [
+            "https://alice.btc.calendar.opentimestamps.org"
+          ],
+          "ok": true,
+          "ots_b64": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEI0o/Tt1G5JJUxelW7Zt6YhZjSVgA8f0euJ7kGOdIyWa4Ag9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZw=="
+        },
         "rekor": {
           "at": "2026-12-02T00:10:04Z",
           "entry": {
@@ -69,6 +77,14 @@
       },
       "merkle_root": "544ab9fb06b90dd43df066e9572b8b38ea6255efc5caac1eaa6c3ee696f00fec",
       "receipts": {
+        "ots": {
+          "at": "2026-12-02T00:10:05Z",
+          "calendars": [
+            "https://alice.btc.calendar.opentimestamps.org"
+          ],
+          "ok": true,
+          "ots_b64": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIVEq5+wa5DdQ98GbpVyuLOOpiVe/Fyqweqmw+5pbwD+wAg9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZw=="
+        },
         "rekor": {
           "at": "2026-12-02T00:10:04Z",
           "entry": {

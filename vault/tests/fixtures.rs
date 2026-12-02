@@ -151,6 +151,15 @@ fn receipts(root: &str) -> Value {
     use base64::engine::general_purpose::STANDARD;
     let mut der = vec![0x30, 0x82, 0x01, 0x00, 0x04, 0x20];
     der.extend(hex::decode(root).unwrap());
+    // An .ots proof as a calendar leaves it: header, the root, a pending attestation.
+    let mut ots =
+        b"\x00OpenTimestamps\x00\x00Proof\x00\xbf\x89\xe2\xe8\x84\xe8\x92\x94\x01\x08".to_vec();
+    ots.extend(hex::decode(root).unwrap());
+    ots.extend([0x00, 0x83, 0xdf, 0xe3, 0x0d, 0x2e, 0xf9, 0x0c, 0x8e]);
+    let url = b"https://alice.btc.calendar.opentimestamps.org";
+    ots.push(url.len() as u8 + 1);
+    ots.push(url.len() as u8);
+    ots.extend(url);
     let body = json!({"kind": "hashedrekord",
                       "spec": {"data": {"hash": {"algorithm": "sha256",
                                                  "value": sha256_hex(root.as_bytes())}}}});
@@ -159,7 +168,10 @@ fn receipts(root: &str) -> Value {
                     "response_der_b64": STANDARD.encode(&der)},
         "rekor": {"ok": true, "url": "https://rekor.sigstore.dev", "at": "2026-12-02T00:10:04Z",
                   "uuid": "fixture", "log_index": 4242,
-                  "entry": {"logIndex": 4242, "body": STANDARD.encode(body.to_string())}}
+                  "entry": {"logIndex": 4242, "body": STANDARD.encode(body.to_string())}},
+        "ots": {"ok": true, "at": "2026-12-02T00:10:05Z",
+                "calendars": ["https://alice.btc.calendar.opentimestamps.org"],
+                "ots_b64": STANDARD.encode(&ots)}
     })
 }
 
@@ -235,6 +247,10 @@ fn anchored_bundles_check_their_proofs_and_receipts() {
     assert!(text.contains("RFC 3161 token names this root"), "{text}");
     assert!(
         text.contains("Rekor entry 4242 records this root"),
+        "{text}"
+    );
+    assert!(
+        text.contains("OpenTimestamps proof is for this root"),
         "{text}"
     );
 

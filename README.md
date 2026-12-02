@@ -30,7 +30,8 @@ doesn't, and `2` when the file isn't a bundle.
 - Typalog's countersignature over the author's;
 - the chain of writing sessions behind the text, link by link;
 - that each timestamp shown is for a record that contains this certificate (a Merkle proof), and
-  that the RFC 3161 token and the Rekor entry both name that record;
+  that the RFC 3161 token, the Rekor entry and the OpenTimestamps proof (which `ots upgrade` and
+  `ots verify` take into Bitcoin) all name that record;
 - for a reviewer's bundle, every session's own proof, and that none was timestamped before the day
   it says it ended;
 - optionally, that a copy of the text is the one the certificate describes.

@@ -90,8 +90,9 @@ A missing, reordered or edited session breaks every link after it.
 
 ## 5. The anchors
 
-Typalog sends a Merkle root to two timestamp services it does not run: an RFC 3161 time-stamp
-authority (FreeTSA) and Sigstore's Rekor transparency log. A root is either:
+Typalog sends a Merkle root to three timestamp services it does not run, each of a different kind:
+an RFC 3161 time-stamp authority (FreeTSA), Sigstore's Rekor transparency log, and OpenTimestamps,
+which commits it into Bitcoin. A root is either:
 
 - **daily**: over everything recorded that UTC day, built shortly after midnight. Its leaves are
   the chain hash of each session that arrived that day, `SHA-256(cert_id)` of each certificate
@@ -119,6 +120,12 @@ states, use `openssl ts -verify` with that authority's certificate.
 `hashedrekord` whose artifact hash is `SHA-256` of the root's hex text. It is signed with
 Typalog's P-256 anchoring key, listed on `typalog.com/ledger`. The checker confirms the entry
 names the root, and the entry can be looked up by its index on Rekor.
+
+`receipts.ots.ots_b64` is an OpenTimestamps proof (an `.ots` file, base64) whose digest is the
+root's 32 bytes. It holds one pending attestation per calendar that accepted the root. Within
+hours the calendars commit it into a Bitcoin transaction. `ots upgrade` then completes the file,
+and `ots verify` checks it against Bitcoin itself, with no party to trust. The checker confirms the
+proof is for the root.
 
 ## 6. Sessions, for a reviewer
 

@@ -12,6 +12,9 @@
 //!    token is for `openssl ts -verify` with the authority's certificate; it is not checked here.
 //! 3. **The Rekor entry records the root.** The entry's body (`receipts.rekor.entry.body`) names
 //!    `sha256(root as hex text)` as the artifact hash; its log index can be looked up on Rekor.
+//! 4. **The OpenTimestamps proof is for the root.** The `.ots` file (`receipts.ots.ots_b64`) starts
+//!    from the root as its digest. Its path into Bitcoin is completed and checked with
+//!    `ots upgrade` and `ots verify`, which need a Bitcoin node or block explorer, not here.
 //!
 //! And for a reviewer's bundle, every session: its chain hash folds to its day's root, and that
 //! day is never earlier than the day the session says it ended.
@@ -106,6 +109,35 @@ fn rfc3161_check(receipt: &Value, root: &str, label: &str) -> Option<Check> {
     } else {
         Check::fail(format!("{label}: RFC 3161 token does not name this root"))
     })
+}
+
+/// An `.ots` file's header: magic, version 1, the sha256 file-hash op; the digest follows.
+const OTS_HEADER: &[u8] =
+    b"\x00OpenTimestamps\x00\x00Proof\x00\xbf\x89\xe2\xe8\x84\xe8\x92\x94\x01\x08";
+
+fn ots_check(receipt: &Value, root: &str, label: &str) -> Option<Check> {
+    let b64 = receipt.get("ots_b64").and_then(Value::as_str)?;
+    let ots = match STANDARD.decode(b64) {
+        Ok(b) => b,
+        Err(_) => {
+            return Some(Check::fail(format!(
+                "{label}: OpenTimestamps proof is not base64"
+            )))
+        }
+    };
+    let root_bytes = hex::decode(root).unwrap_or_default();
+    let digest = ots.get(OTS_HEADER.len()..OTS_HEADER.len() + 32);
+    Some(
+        if ots.starts_with(OTS_HEADER) && digest == Some(root_bytes.as_slice()) {
+            Check::pass(format!(
+            "{label}: OpenTimestamps proof is for this root (into Bitcoin: `ots upgrade`, `ots verify`)"
+        ))
+        } else {
+            Check::fail(format!(
+                "{label}: OpenTimestamps proof is not for this root"
+            ))
+        },
+    )
 }
 
 fn rekor_check(receipt: &Value, root: &str, label: &str) -> Option<Check> {
@@ -229,6 +261,10 @@ pub fn check_anchors(
             checked_receipt = true;
             out.push(c);
         }
+        if let Some(c) = receipts.get("ots").and_then(|r| ots_check(r, root, &label)) {
+            checked_receipt = true;
+            out.push(c);
+        }
         if !checked_receipt {
             out.push(Check::note(format!(
                 "{label}: no authority receipt in bundle (not anchored yet, or an older bundle)"
@@ -343,6 +379,27 @@ mod tests {
         let checks = check_anchors(cert, "sig", "head", &anchors);
         assert!(checks.iter().all(|c| c.ok == Some(true)), "{checks:?}");
         assert_eq!(checks.len(), 3);
+    }
+
+    #[test]
+    fn an_opentimestamps_proof_must_start_from_the_root() {
+        let cert = "cert-1";
+        let leaves = vec![sha256_hex(cert.as_bytes())];
+        let root = merkle_root_hex(&leaves);
+        let ots_for = |digest: &str| {
+            let mut b = OTS_HEADER.to_vec();
+            b.extend(hex::decode(digest).unwrap());
+            b.extend([0x00, 0x83, 0xdf, 0xe3, 0x0d, 0x2e, 0xf9, 0x0c, 0x8e, 0x00]);
+            STANDARD.encode(b)
+        };
+        let anchor = |digest: &str| {
+            json!([{"date": "d", "merkle_root": root, "inclusion": proof_json(&leaves, 0),
+                    "receipts": {"ots": {"ok": true, "ots_b64": ots_for(digest)}}}])
+        };
+        let good = check_anchors(cert, "sig", "head", &anchor(&root));
+        assert_eq!(good.last().unwrap().ok, Some(true), "{good:?}");
+        let bad = check_anchors(cert, "sig", "head", &anchor(&sha256_hex(b"other")));
+        assert_eq!(bad.last().unwrap().ok, Some(false), "{bad:?}");
     }
 
     #[test]
