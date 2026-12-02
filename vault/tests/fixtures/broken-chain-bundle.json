@@ -1,0 +1,51 @@
+{
+  "author_public_key": "C9NqXXwlhxk4a38wfaOQRnXj_d9JmBjRdQl6Qj073M8",
+  "author_signature": "b_LsFazzKE4nT_0vfcJ3DDoJbDcrmxxUtJ80TPrcYBKp2dI-oRouaVNfAEqhLf83gJvEMFtR_TEWftQ9TdD5Bw",
+  "certificate": {
+    "author_key_id": "8ceeabd6d9b2c69d",
+    "cert_id": "6e1f0c2a-9b3d-4e5f-8a7b-0c1d2e3f4a5b",
+    "disclosure": "public_hash",
+    "first_session_at": "2026-09-01T09:12:00Z",
+    "issued_at": "2026-09-21T08:00:00Z",
+    "last_session_at": "2026-09-20T22:41:13Z",
+    "ledger_head": "185b954c2172bfc10ed023265f77388528ff7a6e5915677a0f3bea948cec9820",
+    "modality_chars": {
+      "autocorrect": 35,
+      "dictated": 0,
+      "editor_accepted": 0,
+      "ime": 0,
+      "paste_legacy": 0,
+      "paste_own_draft": 0,
+      "paste_quote": 120,
+      "paste_small": 40,
+      "paste_undeclared": 0,
+      "system": 0,
+      "typed": 4200
+    },
+    "schema": 1,
+    "scope": "document",
+    "session_count": 3,
+    "subject_id": "2a7b9c1d-3e4f-4a5b-9c8d-7e6f5a4b3c2d",
+    "text_hash": "b47cc0f104b62d4c7c30bcd68fd8e67613e287dc4ad8c310ef10cbadea9c4380",
+    "word_count": 9
+  },
+  "chain": [
+    {
+      "chain_hash": "4d22615e855ee1647b85c1ab3de9a0c8548474a0a65d8080da96aea0d466ce7b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "summary_hash": "75469a8a3ce19ff20e5d09da53606ff3b2b2745bbdf9849860033e5ed2474d28"
+    },
+    {
+      "chain_hash": "a7468361e34ab37b3632fdf6119550b02e1f56497d4ad9e23743b2a8330be3a0",
+      "prev_hash": "4d22615e855ee1647b85c1ab3de9a0c8548474a0a65d8080da96aea0d466ce7b",
+      "summary_hash": "1bf286010493cbdc153fa8566fd4e1d6dc3d27165c7652cdcc58d4bc9d4480c3"
+    },
+    {
+      "chain_hash": "185b954c2172bfc10ed023265f77388528ff7a6e5915677a0f3bea948cec9820",
+      "prev_hash": "a7468361e34ab37b3632fdf6119550b02e1f56497d4ad9e23743b2a8330be3a0",
+      "summary_hash": "abb0bde9a29fa04587bc29177b71a564bb64c82c6f5fb0485b7c961047e14102"
+    }
+  ],
+  "server_public_key": "YESCizz7ir4zxwmGqVH_u06u_Ydk_MBT-W_V0r7kbok",
+  "server_signature": "ZoVwsud4M4qS5Sf7wJLdOImDJWD850Z4P20weQY9vjfDPGJQJyBkWAHRnOGsCAFBi9B5c7p9bkHAtcjMsezaDg"
+}

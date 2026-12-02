@@ -1,0 +1,41 @@
+name: Release the command-line checker
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: typalog-verify-linux-x64
+            bin: typalog-verify
+          - os: macos-latest
+            name: typalog-verify-macos-arm64
+            bin: typalog-verify
+          - os: windows-latest
+            name: typalog-verify-windows-x64.exe
+            bin: typalog-verify.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.98.1
+      - name: Build
+        working-directory: vault
+        run: cargo build --release --locked --bin typalog-verify
+      - name: Name it and hash it
+        shell: bash
+        run: |
+          cp "vault/target/release/${{ matrix.bin }}" "${{ matrix.name }}"
+          if command -v sha256sum >/dev/null; then sha256sum "${{ matrix.name }}" > "${{ matrix.name }}.sha256"
+          else shasum -a 256 "${{ matrix.name }}" > "${{ matrix.name }}.sha256"; fi
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ matrix.name }}
+            ${{ matrix.name }}.sha256

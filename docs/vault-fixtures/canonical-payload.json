@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "cert_id": "00000000-0000-4000-8000-000000000001",
+  "scope": "document",
+  "subject_id": "11111111-1111-4111-8111-111111111111",
+  "text_hash": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+  "word_count": 90,
+  "ledger_head": "0000000000000000000000000000000000000000000000000000000000000000",
+  "session_count": 2,
+  "first_session_at": "2026-01-02T03:04:05Z",
+  "last_session_at": "2026-01-02T04:04:05Z",
+  "modality_chars": {
+    "typed": 800,
+    "dictated": 0,
+    "ime": 0,
+    "autocorrect": 0,
+    "paste_small": 12,
+    "paste_legacy": 400,
+    "paste_own_draft": 0,
+    "paste_quote": 0,
+    "paste_undeclared": 0,
+    "editor_accepted": 0,
+    "system": 0
+  },
+  "disclosure": "public_hash",
+  "author_key_id": "cc011571c095f57d",
+  "issued_at": "2026-01-03T00:00:00Z",
+  "_nested": {
+    "z": [
+      1,
+      2.5,
+      {
+        "b": true,
+        "a": null
+      }
+    ],
+    "a": "ünïcode \"quoted\" \\ back",
+    "ctrl": "tab\there\u001fnl\nend",
+    "slash": "a/b"
+  },
+  "_float": 12,
+  "_floats": [
+    0.1,
+    1.5e-7,
+    123456789.125
+  ]
+}

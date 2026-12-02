@@ -1,0 +1,67 @@
+{
+  "status": "valid",
+  "signatures": {
+    "author_signature": true,
+    "server_signature": true
+  },
+  "certificate": {
+    "author_key_id": "f023e8a441cefbd5",
+    "cert_id": "5ef2a479-ae99-40eb-be73-48758a0f8de0",
+    "disclosure": "public",
+    "first_session_at": "2026-09-30T09:24:47Z",
+    "issued_at": "2026-09-30T09:24:56Z",
+    "last_session_at": "2026-09-30T09:24:52Z",
+    "ledger_head": "8dad006d39342db04032547e49c49a619c0329a478bbd0a1748069219a9494e9",
+    "modality_chars": {
+      "screen": 0
+    },
+    "reader_id": "f4f82e32-9b57-441a-91ed-20db978b6d4d",
+    "schema": 1,
+    "scope": "reading",
+    "session_count": 1,
+    "subject_id": "ebbb9dc2-6e99-4fca-b9af-2020e823f9f7",
+    "text_hash": "19ec51b05eda1489e74535b5ca4867c09f82186953e3cea558deae5c6742f959",
+    "word_count": 2
+  },
+  "revoked_at": null,
+  "author_signature": "Hou_seicGFhQ5_0h0TmyIsSa8jrbJBxXA_-lY8N7EGiOzx_BL_Eni48SyFbDmf817s3f0XpoqGnf3rzg3EeuBA",
+  "issued_at": "2026-09-30T09:24:56Z",
+  "server_key_id": "4b4c646bfe802617",
+  "server_signature": "ATkj1ZKqnnzI78jHPxKA35-flU2ERzrAWaALLlwuD24xCCeFRhOIYttRqaW7CQrAdNlb4iIjaDJuxCzINaPxDA",
+  "superseded_by": null,
+  "anchors": [
+    {
+      "status": "anchored",
+      "date": "2026-09-30",
+      "anchored_at": "2026-10-01T06:16:18Z",
+      "receipts": {
+        "rekor": {
+          "at": "2026-10-01T06:16:18Z",
+          "log_index": 3030962702,
+          "ok": true,
+          "url": "https://rekor.sigstore.dev",
+          "uuid": "108e9186e8c5677abe55dae9d563b1933626c894752e96d08af7e3fd43935a1f4f5681752e7c30b5"
+        },
+        "rfc3161": {
+          "at": "2026-10-01T06:16:15Z",
+          "ok": true,
+          "url": "https://freetsa.org/tsr"
+        }
+      },
+      "merkle_root": "0495064d62321cb41c11b0cbb923549c4de6caecb08c1de1717cd802bf1bd116",
+      "kinds": [
+        "rekor",
+        "rfc3161"
+      ]
+    }
+  ],
+  "server_public_key": "qnJM2jOZzKVoyJrAOlwgNJ5AzxfxKmvmRwUjg_aFFus",
+  "author_public_key": "UEsZ-UUx82-U3UHbIGCCkDvYXizCwfYFuJW222DtLec",
+  "cert_id": "5ef2a479-ae99-40eb-be73-48758a0f8de0",
+  "chain": {
+    "links": 1,
+    "intact": null
+  },
+  "verify_url": "/verify/5ef2a479-ae99-40eb-be73-48758a0f8de0",
+  "pen_name": null
+}

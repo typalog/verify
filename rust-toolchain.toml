@@ -1,0 +1,4 @@
+# Pinned so the page and the command build to the same bytes on any machine at a given commit.
+[toolchain]
+channel = "1.98.1"
+targets = ["wasm32-unknown-unknown"]

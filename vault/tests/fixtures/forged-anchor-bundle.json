@@ -1,0 +1,142 @@
+{
+  "anchors": [
+    {
+      "anchor_kind": "certificate",
+      "date": "2026-09-21",
+      "inclusion": {
+        "leaf": "31f586df7461c7262235d5fef4766f991b37a9a37dfaf0fa53f888e7d7b90714",
+        "leaf_count": 3,
+        "leaf_index": 1,
+        "path": [
+          {
+            "hash": "185b954c2172bfc10ed023265f77388528ff7a6e5915677a0f3bea948cec9820",
+            "side": "left"
+          },
+          {
+            "hash": "3262da0d5f94466e2c2f0a4b1a8a2bc006979faeb005d15a6f961891534c2090",
+            "side": "right"
+          }
+        ]
+      },
+      "leaves": [
+        "185b954c2172bfc10ed023265f77388528ff7a6e5915677a0f3bea948cec9820",
+        "31f586df7461c7262235d5fef4766f991b37a9a37dfaf0fa53f888e7d7b90714",
+        "e4846753029381cf0f525ec8ab101f4f841ef88e790ce0a00376c37718f076ef"
+      ],
+      "merkle_root": "d28fd3b751b92495317a55bb66de988598d256003c7f47ae27b90639d23259ae",
+      "receipts": {
+        "rekor": {
+          "at": "2026-12-02T00:10:04Z",
+          "entry": {
+            "body": "eyJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJiZWY5Nzk5ZDk2ZTVjNWFmMTk3MzE2ZGU4MTIxNGU4NjY4OGU0NDRkMTJmOWZhOGQ1NWZhZmVmNmQ1YTlkMzM5In19fX0=",
+            "logIndex": 4242
+          },
+          "log_index": 4242,
+          "ok": true,
+          "url": "https://rekor.sigstore.dev",
+          "uuid": "fixture"
+        },
+        "rfc3161": {
+          "at": "2026-12-02T00:10:03Z",
+          "ok": true,
+          "response_der_b64": "MIIBAAQg0o/Tt1G5JJUxelW7Zt6YhZjSVgA8f0euJ7kGOdIyWa4=",
+          "url": "https://freetsa.org/tsr"
+        }
+      },
+      "status": "anchored"
+    },
+    {
+      "anchor_kind": "daily",
+      "date": "2026-09-21",
+      "inclusion": {
+        "leaf": "31f586df7461c7262235d5fef4766f991b37a9a37dfaf0fa53f888e7d7b90714",
+        "leaf_count": 6,
+        "leaf_index": 1,
+        "path": [
+          {
+            "hash": "2349c8d7736cb447c3596ec9de356a8ae804f781ec29cce4bfb4e0970af2e187",
+            "side": "left"
+          },
+          {
+            "hash": "86c00a08265c84d8dec95f226f7acbbc0dd44910b86b6b5d27c6bab7cfff243b",
+            "side": "right"
+          },
+          {
+            "hash": "3c125af60866048edd0fdbf65ca821407af1d88fe5f4932255c7d9bcfafc6982",
+            "side": "right"
+          }
+        ]
+      },
+      "merkle_root": "544ab9fb06b90dd43df066e9572b8b38ea6255efc5caac1eaa6c3ee696f00fec",
+      "receipts": {
+        "rekor": {
+          "at": "2026-12-02T00:10:04Z",
+          "entry": {
+            "body": "eyJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI5NzIwNjU2YmVjYWM2ZDgxMmZlZWNiNjYyNjIzMDExNzdkYjkwNDM4YzZlNmJmN2ZlMGFhNmUxNzc1ZDc0MTQ2In19fX0=",
+            "logIndex": 4242
+          },
+          "log_index": 4242,
+          "ok": true,
+          "url": "https://rekor.sigstore.dev",
+          "uuid": "fixture"
+        },
+        "rfc3161": {
+          "at": "2026-12-02T00:10:03Z",
+          "ok": true,
+          "response_der_b64": "MIIBAAQgVEq5+wa5DdQ98GbpVyuLOOpiVe/Fyqweqmw+5pbwD+w=",
+          "url": "https://freetsa.org/tsr"
+        }
+      },
+      "status": "anchored"
+    }
+  ],
+  "author_public_key": "C9NqXXwlhxk4a38wfaOQRnXj_d9JmBjRdQl6Qj073M8",
+  "author_signature": "b_LsFazzKE4nT_0vfcJ3DDoJbDcrmxxUtJ80TPrcYBKp2dI-oRouaVNfAEqhLf83gJvEMFtR_TEWftQ9TdD5Bw",
+  "certificate": {
+    "author_key_id": "8ceeabd6d9b2c69d",
+    "cert_id": "6e1f0c2a-9b3d-4e5f-8a7b-0c1d2e3f4a5b",
+    "disclosure": "public_hash",
+    "first_session_at": "2026-09-01T09:12:00Z",
+    "issued_at": "2026-09-21T08:00:00Z",
+    "last_session_at": "2026-09-20T22:41:13Z",
+    "ledger_head": "185b954c2172bfc10ed023265f77388528ff7a6e5915677a0f3bea948cec9820",
+    "modality_chars": {
+      "autocorrect": 35,
+      "dictated": 0,
+      "editor_accepted": 0,
+      "ime": 0,
+      "paste_legacy": 0,
+      "paste_own_draft": 0,
+      "paste_quote": 120,
+      "paste_small": 40,
+      "paste_undeclared": 0,
+      "system": 0,
+      "typed": 4200
+    },
+    "schema": 1,
+    "scope": "document",
+    "session_count": 3,
+    "subject_id": "2a7b9c1d-3e4f-4a5b-9c8d-7e6f5a4b3c2d",
+    "text_hash": "b47cc0f104b62d4c7c30bcd68fd8e67613e287dc4ad8c310ef10cbadea9c4380",
+    "word_count": 9
+  },
+  "chain": [
+    {
+      "chain_hash": "4d22615e855ee1647b85c1ab3de9a0c8548474a0a65d8080da96aea0d466ce7b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "summary_hash": "75469a8a3ce19ff20e5d09da53606ff3b2b2745bbdf9849860033e5ed2474d28"
+    },
+    {
+      "chain_hash": "a7468361e34ab37b3632fdf6119550b02e1f56497d4ad9e23743b2a8330be3a0",
+      "prev_hash": "4d22615e855ee1647b85c1ab3de9a0c8548474a0a65d8080da96aea0d466ce7b",
+      "summary_hash": "85b1e46a51fb7198e9f1dbfe4189c1866c4bddb93b0e6d9d561d5093e3451d1d"
+    },
+    {
+      "chain_hash": "185b954c2172bfc10ed023265f77388528ff7a6e5915677a0f3bea948cec9820",
+      "prev_hash": "a7468361e34ab37b3632fdf6119550b02e1f56497d4ad9e23743b2a8330be3a0",
+      "summary_hash": "abb0bde9a29fa04587bc29177b71a564bb64c82c6f5fb0485b7c961047e14102"
+    }
+  ],
+  "server_public_key": "YESCizz7ir4zxwmGqVH_u06u_Ydk_MBT-W_V0r7kbok",
+  "server_signature": "ZoVwsud4M4qS5Sf7wJLdOImDJWD850Z4P20weQY9vjfDPGJQJyBkWAHRnOGsCAFBi9B5c7p9bkHAtcjMsezaDg"
+}

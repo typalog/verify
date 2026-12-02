@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No network at all: this page loads nothing, sends nothing, and the browser enforces it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:">
+<title>Typalog certificate checker</title>
+<style>
+  :root {
+    --paper: #fbf9f5; --card: #ffffff; --ink: #241b33; --ink2: #4a4257; --muted: #6f6880;
+    --line: #e4dfd6; --ok: #1f7a4d; --bad: #b3261e; --accent: #5b3f8a;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #16131c; --card: #1e1a26; --ink: #efeaf6; --ink2: #cfc8dc; --muted: #9a92aa;
+      --line: #342e40; --ok: #5cc28d; --bad: #ff8a80; --accent: #b9a2e6;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 1.6rem; letter-spacing: -0.01em; margin: 0 0 6px; }
+  h2 { font-size: 1rem; margin: 32px 0 8px; }
+  p { margin: 0 0 12px; color: var(--ink2); }
+  .small { font-size: 0.85rem; color: var(--muted); }
+  code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .drop {
+    display: block; border: 1.5px dashed var(--line); border-radius: 10px; background: var(--card);
+    padding: 22px; text-align: center; cursor: pointer; margin-top: 12px;
+  }
+  .drop:hover, .drop.over { border-color: var(--accent); }
+  .drop input { display: none; }
+  .verdict { margin-top: 20px; padding: 14px 16px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--card); font-weight: 600; }
+  .verdict.ok { border-color: var(--ok); color: var(--ok); }
+  .verdict.bad { border-color: var(--bad); color: var(--bad); }
+  pre.report { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px;
+    overflow-x: auto; font-size: 12.5px; line-height: 1.5; white-space: pre; margin: 10px 0 0; }
+  [hidden] { display: none !important; }
+  footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Typalog certificate checker</h1>
+  <p>Checks a Certificate of Composition's evidence bundle without Typalog: both signatures, the
+    session chain, and each timestamp's proof and receipts. It runs entirely in this page. It
+    loads nothing and sends nothing; you can save this file and open it with no connection.</p>
+  <p class="small">Version __VERSION__ · checker sha256 <code>__WASM_SHA__</code></p>
+
+  <h2>1. The evidence bundle</h2>
+  <p class="small">The <code>.json</code> file a certificate's page downloads (“Evidence bundle”).</p>
+  <label class="drop" id="bundleDrop">
+    <input type="file" id="bundleInput" accept=".json,application/json">
+    <span id="bundleLabel">Choose or drop the bundle</span>
+  </label>
+  <div class="verdict" id="verdict" hidden></div>
+  <pre class="report" id="report" hidden></pre>
+
+  <section id="textStep" hidden>
+    <h2>2. The text (optional)</h2>
+    <p class="small" id="textHint"></p>
+    <label class="drop" id="textDrop">
+      <input type="file" id="textInput">
+      <span id="textLabel">Choose or drop the file</span>
+    </label>
+    <div class="verdict" id="textVerdict" hidden></div>
+  </section>
+
+  <footer>
+    <p class="small">This page is the same code as the <code>typalog-verify</code> command line tool,
+      compiled to WebAssembly. What each check means, and the formats it reads, are in
+      <code>SPEC.md</code>, published beside it. A timestamp authority's own signature on its token
+      is not checked here; <code>openssl ts -verify</code> does that.</p>
+  </footer>
+</main>
+
+<script>
+/*__GLUE__*/
+</script>
+<script>
+(function () {
+  "use strict";
+  const WASM_B64 = "__WASM_B64__";
+  const bytes = Uint8Array.from(atob(WASM_B64), (c) => c.charCodeAt(0));
+  wasm_bindgen.initSync({ module: bytes });
+  const vault = wasm_bindgen;
+
+  const $ = (id) => document.getElementById(id);
+  let certificate = null;
+
+  function show(el, text, tone) {
+    el.hidden = false;
+    el.textContent = text;
+    el.className = "verdict" + (tone ? " " + tone : "");
+  }
+
+  function wire(dropId, inputId, onFile) {
+    const drop = $(dropId), input = $(inputId);
+    input.addEventListener("change", () => input.files[0] && onFile(input.files[0]));
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      drop.classList.remove("over");
+      const f = e.dataTransfer.files[0];
+      if (f) onFile(f);
+    });
+  }
+
+  wire("bundleDrop", "bundleInput", async (file) => {
+    $("bundleLabel").textContent = file.name;
+    $("textStep").hidden = true;
+    certificate = null;
+    const text = await file.text();
+    let result;
+    try {
+      result = vault.checkBundle(text);
+    } catch (e) {
+      $("report").hidden = true;
+      show($("verdict"), "This file is not an evidence bundle: " + e, "bad");
+      return;
+    }
+    show($("verdict"), result.ok
+      ? "Everything in this bundle checks out."
+      : "Something in this bundle does not check out. The lines marked !! say what.",
+      result.ok ? "ok" : "bad");
+    $("report").hidden = false;
+    $("report").textContent = result.report;
+
+    try {
+      const json = JSON.parse(text);
+      certificate = (json.data && json.data.certificate) || json.certificate || null;
+    } catch (_) { certificate = null; }
+    const hash = certificate && certificate.text_hash;
+    if (hash && /^[0-9a-f]{64}$/.test(hash)) {
+      $("textStep").hidden = false;
+      $("textVerdict").hidden = true;
+      $("textLabel").textContent = "Choose or drop the file";
+      $("textHint").textContent = certificate.scope === "export"
+        ? "The exported file itself (the .epub, .docx or .pdf). Its bytes are hashed as they are."
+        : "A plain-text copy (.txt or .md) of the text the certificate describes. It is put in canonical form (Unicode NFC, line endings, trailing spaces) and hashed, here.";
+    }
+  });
+
+  wire("textDrop", "textInput", async (file) => {
+    if (!certificate) return;
+    $("textLabel").textContent = file.name;
+    const hash = certificate.scope === "export"
+      ? vault.sha256Hex(new Uint8Array(await file.arrayBuffer()))
+      : vault.textHash(await file.text());
+    if (hash === certificate.text_hash) {
+      show($("textVerdict"), "This is the text the certificate describes, to the character.", "ok");
+    } else {
+      show($("textVerdict"),
+        "This file is not the text the certificate describes. Its hash is " + hash + "; the certificate's is " + certificate.text_hash + ".",
+        "bad");
+    }
+  });
+})();
+</script>
+</body>
+</html>
